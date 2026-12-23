@@ -1,6 +1,0 @@
-experiment,device,num_envs,iterations,box_target,gripper_box,no_floor_collision,robot_target_qpos,seconds,mean_reward,successes,delta_reward,delta_sr_pp,reached,grasped
-baseline,cpu,64,1001,8.0,4.0,0.25,0.3,505.96,468.9265,0,0.0,0,1,0
-max_iters_500,cpu,64,500,8.0,4.0,0.25,0.3,241.33,412.2766,0,-56.65,0,0,0
-box_target_strong,cpu,64,1001,40.0,4.0,0.25,0.3,500.56,637.0172,0,168.0906,0,0,0
-qpos_strong,cpu,64,1001,8.0,4.0,0.25,30.0,428.7,4476.5396,0,4007.613,0,0,0
-no_gripper_reward,cpu,64,1001,8.0,0.0,0.25,0.3,396.31,81.7433,0,-387.1832,0,0,0

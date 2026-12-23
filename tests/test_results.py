@@ -9,23 +9,19 @@ from experiments import DEFAULTS, EXPERIMENTS
 
 
 def rows(filename):
-    with (Path(__file__).parents[1] / "results" / filename).open(encoding="utf-8") as file:
+    with (Path(__file__).parents[1] / "results" / "gpu" / filename).open(encoding="utf-8") as file:
         return list(DictReader(file))
 
 
-@pytest.mark.parametrize("folder,device,num_envs", [
-    ("", "cpu", 64),
-    ("gpu", "cuda:0", 4096),
-])
-def test_report(folder, device, num_envs):
-    summary = rows(Path(folder) / "summary.csv")
-    episodes = rows(Path(folder) / "episodes.csv")
-    curves = rows(Path(folder) / "curves.csv")
+def test_report():
+    summary = rows("summary.csv")
+    episodes = rows("episodes.csv")
+    curves = rows("curves.csv")
     assert [r["experiment"] for r in summary] == list(EXPERIMENTS)
     assert len(episodes) == 10 * len(EXPERIMENTS)
     for run in summary:
         name = run["experiment"]
-        assert run["device"] == device and int(run["num_envs"]) == num_envs
+        assert run["device"] == "cuda:0" and int(run["num_envs"]) == 4096
         iterations, changes = EXPERIMENTS[name]
         assert int(run["iterations"]) == iterations
         assert {k: float(run[k]) for k in DEFAULTS} == {**DEFAULTS, **changes}
@@ -47,8 +43,8 @@ def test_report(folder, device, num_envs):
 
 
 def test_observation_table():
-    measured = rows("gpu/summary.csv")
-    report = rows("gpu/observations.csv")
+    measured = rows("summary.csv")
+    report = rows("observations.csv")
     for data, row in zip(measured, report, strict=True):
         name = data["experiment"]
         iterations, changes = EXPERIMENTS[name]
