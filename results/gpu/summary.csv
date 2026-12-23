@@ -1,0 +1,6 @@
+experiment,device,num_envs,iterations,box_target,gripper_box,no_floor_collision,robot_target_qpos,seconds,mean_reward,successes,delta_reward,delta_sr_pp,reached,grasped
+baseline,cuda:0,4096,1001,8.0,4.0,0.25,0.3,4360.85,1401.6638,10,0.0,0,10,10
+max_iters_500,cuda:0,4096,500,8.0,4.0,0.25,0.3,2158.55,1361.1665,8,-40.4973,-20,10,10
+box_target_strong,cuda:0,4096,1001,40.0,4.0,0.25,0.3,4436.99,1038.2645,0,-363.3993,-100,10,0
+qpos_strong,cuda:0,4096,1001,8.0,4.0,0.25,30.0,3982.4,4532.4702,0,3130.8064,-100,0,0
+no_gripper_reward,cuda:0,4096,1001,8.0,0.0,0.25,0.3,3993.68,82.2075,0,-1319.4564,-100,0,0

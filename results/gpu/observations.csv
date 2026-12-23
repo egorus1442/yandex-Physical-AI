@@ -1,0 +1,6 @@
+Эксперимент,Изменения в коде,Команда запуска,mean_reward,SR,Δ mean_reward,"Δ SR, п. п.","Время, с",Поведение
+baseline,—,python3 train.py --device cuda:0 --num_envs 4096 --exp_name baseline,1401.6638,10/10,0.0,0,4360.85,"Поднял и доставил куб каждый раз. Максимальная ошибка 2,35 см"
+max_iters_500,—,python3 train.py --device cuda:0 --num_envs 4096 --exp_name max_iters_500 --max_iters 500,1361.1665,8/10,-40.4973,-20,2158.55,"Поднял куб во всех попытках, в двух остановился за пределами цели"
+box_target_strong,env_cfg.reward_config.scales.box_target = 40.0,python3 train.py --device cuda:0 --num_envs 4096 --exp_name box_target_strong,1038.2645,0/10,-363.3993,-100,4436.99,"Во всех эпизодах подвёл захват к кубу, но оставил куб на столе"
+qpos_strong,env_cfg.reward_config.scales.robot_target_qpos = 30.0,python3 train.py --device cuda:0 --num_envs 4096 --exp_name qpos_strong,4532.4702,0/10,3130.8064,-100,3982.4,Удерживал руку у начальной позы и ни разу не подвёл захват к кубу
+no_gripper_reward,env_cfg.reward_config.scales.gripper_box = 0.0,python3 train.py --device cuda:0 --num_envs 4096 --exp_name no_gripper_reward,82.2075,0/10,-1319.4564,-100,3993.68,Рука почти не двигалась. Захват ни разу не подошёл к кубу

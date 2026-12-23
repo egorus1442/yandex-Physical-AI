@@ -1,0 +1,13 @@
+# Python 3.12. На GPU дополнительно установить jax[cuda12]==0.6.2.
+playground==0.1.0
+jax==0.6.2
+mujoco==3.5.0
+mujoco-mjx==3.5.0
+torch==2.6.0; sys_platform != "linux"
+torch==2.8.0; sys_platform == "linux"
+rsl-rl-lib==5.5.2
+numpy==2.2.6
+tensorboard==2.21.0
+imageio[ffmpeg]==2.37.3
+matplotlib>=3.9
+pytest>=8
